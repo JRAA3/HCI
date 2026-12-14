@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JRApp | Ambuan, John Rowelle</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<style>
+:root {
+  --bg: #131c24;
+  --surface: #1b2832;
+  --card-green: #14532d;
+  --card-green-dark: #0d3b20;
+  --banner-start: #052316;
+  --banner-mid: #0b3d26;
+  --banner-end: #1b6b43;
+  --header-bg: #1e293b;
+  --ink: #f1f5f9;
+  --muted: #cbd5e1;
+  --line: #2d4354;
+  --cyan: #00acc1;
+  --cyan-hover: #00838f;
+  --cyan-ink: #042226;
+  --error-text: #ffd6e0;
+  --ok-bg: #15803d;
+}
+
+:root[data-theme="light"] {
+  --bg: #e6efe9;
+  --surface: #ffffff;
+  --card-green: #166534;
+  --card-green-dark: #14532d;
+  --banner-start: #062618;
+  --banner-mid: #0b3d26;
+  --banner-end: #1b6b43;
+  --header-bg: #1e293b;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Open Sans", Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: Poppins, Arial, sans-serif;
+  line-height: 1.3;
+}
+
+a {
+  color: #67e8f9;
+  text-decoration: underline;
+}
+
+:root[data-theme="light"] a {
+  color: #0e7490;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Toast Notification */
+#toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 50;
+  background: var(--ok-bg);
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== AUTH (LOGIN / REGISTER / FORGOT PASSWORD) ===== */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  gap: 18px;
+}
+
+.auth-brand {
+  text-align: center;
+}
+
+.auth-brand h1 {
+  font-size: 32px;
+  color: #67e8f9;
+}
+
+.auth-brand p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Green background for User Login & Register cards */
+.auth-card {
+  width: 100%;
+  max-width: 430px;
+  background: linear-gradient(160deg, var(--card-green), var(--card-green-dark));
+  color: #ffffff;
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.22);
+  color: #e2e8f0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--cyan);
+  color: var(--cyan-ink);
+  border-color: var(--cyan);
+}
+
+.auth-card h2 {
+  margin-bottom: 6px;
+  font-size: 22px;
+}
+
+.auth-sub {
+  font-size: 13px;
+  color: #dcfce7;
+  margin-bottom: 18px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #f0fdf4;
+}
+
+.input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-box i {
+  position: absolute;
+  left: 12px;
+  color: #475569;
+  pointer-events: none;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 10px 12px 10px 36px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 14px;
+}
+
+.input-box input:focus {
+  outline: 2px solid var(--cyan);
+  border-color: var(--cyan);
+}
+
+.show-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+
+.show-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  color: #f0fdf4;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: #67e8f9;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+.error-msg {
+  color: var(--error-text);
+  background: rgba(153, 27, 27, 0.55);
+  border-left: 3px solid #fda4af;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.error-msg:empty {
+  display: none;
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--cyan);
+  color: var(--cyan-ink);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.primary-btn:hover {
+  background: var(--cyan-hover);
+  color: #ffffff;
+}
+
+.hint-box {
+  margin-top: 14px;
+  font-size: 12px;
+  color: #dcfce7;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+/* ===== TOP HEADER & PORTFOLIO ===== */
+header.top-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--header-bg);
+  color: #ffffff;
+  padding: 14px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.brand-title {
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #67e8f9;
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.top-nav a {
+  color: #f8fafc;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.top-nav a:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.nav-action-btn {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-action-btn:hover {
+  background: var(--cyan);
+  color: var(--cyan-ink);
+  border-color: var(--cyan);
+}
+
+.portfolio-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+}
+
+/* Darker banner than background color with dark green to green gradient */
+.banner {
+  background: linear-gradient(135deg, var(--banner-start), var(--banner-mid), var(--banner-end));
+  color: #ffffff;
+  padding: 36px 28px;
+  border-radius: 12px;
+  margin-bottom: 28px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.banner h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.banner p {
+  color: #e2f5ec;
+  font-size: 15px;
+}
+
+section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 22px;
+}
+
+section h2 {
+  font-size: 21px;
+  margin-bottom: 14px;
+  color: #67e8f9;
+}
+
+:root[data-theme="light"] section h2 {
+  color: #0e7490;
+}
+
+.info-list {
+  display: grid;
+  gap: 10px;
+}
+
+.info-item strong {
+  display: inline-block;
+  min-width: 110px;
+}
+
+.bullet-skills {
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+}
+
+.exp-card {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+
+.exp-card:last-child {
+  margin-bottom: 0;
+}
+
+.exp-card h3 {
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+</style>
+</head>
+<body>
+
+<div id="toast" role="status" hidden></div>
+
+<!-- AUTHENTICATION VIEW (JRApp) -->
+<div id="authView" class="auth-wrapper">
+  <div class="auth-brand">
+    <h1>JRApp</h1>
+    <p>User Login &amp; Registration — Ambuan, John Rowelle</p>
+  </div>
+
+  <div class="auth-card">
+    <div class="auth-tabs" role="tablist">
+      <button type="button" id="tabLogin" class="tab-btn active" onclick="switchAuthTab('login')">Login</button>
+      <button type="button" id="tabRegister" class="tab-btn" onclick="switchAuthTab('register')">Register</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <form id="loginForm" onsubmit="return handleLogin(event)" novalidate>
+      <h2>User Login</h2>
+      <p class="auth-sub">Sign in to open your portfolio.</p>
+
+      <div class="field">
+        <label for="loginUsername">Username</label>
+        <div class="input-box">
+          <i class="fa-solid fa-user"></i>
+          <input type="text" id="loginUsername" placeholder="Enter username">
+        </div>
+        <div class="error-msg" id="loginUserError"></div>
+      </div>
+
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <div class="input-box">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" id="loginPassword" placeholder="Enter password">
+        </div>
+        <div class="error-msg" id="loginPassError"></div>
+      </div>
+
+      <div class="show-row">
+        <label>
+          <input type="checkbox" id="toggleLoginPass" onclick="togglePasswordVisibility('loginPassword', this.checked)">
+          Show password
+        </label>
+        <button type="button" class="link-btn" onclick="switchAuthTab('forgot')">Forgot Password</button>
+      </div>
+
+      <button type="submit" class="primary-btn">
+        Login <i class="fa-solid fa-right-to-bracket"></i>
+      </button>
+
+    </form>
+
+    <!-- REGISTER FORM -->
+    <form id="registerForm" onsubmit="return handleRegister(event)" novalidate hidden>
+      <h2>Register Account</h2>
+      <p class="auth-sub">Create a new JRApp account to access your portfolio.</p>
+
+      <div class="field">
+        <label for="regUsername">Username</label>
+        <div class="input-box">
+          <i class="fa-solid fa-user-plus"></i>
+          <input type="text" id="regUsername" placeholder="Choose a username">
+        </div>
+        <div class="error-msg" id="regUserError"></div>
+      </div>
+
+      <div class="field">
+        <label for="regEmail">Email</label>
+        <div class="input-box">
+          <i class="fa-solid fa-envelope"></i>
+          <input type="email" id="regEmail" placeholder="Enter your email">
+        </div>
+        <div class="error-msg" id="regEmailError"></div>
+      </div>
+
+      <div class="field">
+        <label for="regPassword">Password</label>
+        <div class="input-box">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" id="regPassword" placeholder="At least 6 chars, A-z, 0-9, symbol">
+        </div>
+        <div class="error-msg" id="regPassError"></div>
+      </div>
+
+      <div class="show-row">
+        <label>
+          <input type="checkbox" id="toggleRegPass" onclick="togglePasswordVisibility('regPassword', this.checked)">
+          Show password
+        </label>
+      </div>
+
+      <button type="submit" class="primary-btn">
+        Register &amp; Open Portfolio <i class="fa-solid fa-user-check"></i>
+      </button>
+    </form>
+
+    <!-- FORGOT PASSWORD FORM (No security question or answer) -->
+    <form id="forgotForm" onsubmit="return handleResetPassword(event)" novalidate hidden>
+      <h2>Forgot Password</h2>
+      <p class="auth-sub">Enter your username and set a new password.</p>
+
+      <div class="field">
+        <label for="resetUsername">Username</label>
+        <div class="input-box">
+          <i class="fa-solid fa-user"></i>
+          <input type="text" id="resetUsername" placeholder="Enter your username">
+        </div>
+        <div class="error-msg" id="resetUserError"></div>
+      </div>
+
+      <div class="field">
+        <label for="newPassword">New Password</label>
+        <div class="input-box">
+          <i class="fa-solid fa-key"></i>
+          <input type="password" id="newPassword" placeholder="Enter new password">
+        </div>
+        <div class="error-msg" id="newPassError"></div>
+      </div>
+
+      <div class="show-row">
+        <label>
+          <input type="checkbox" id="toggleResetPass" onclick="togglePasswordVisibility('newPassword', this.checked)">
+          Show password
+        </label>
+        <button type="button" class="link-btn" onclick="switchAuthTab('login')">Back to Login</button>
+      </div>
+
+      <button type="submit" class="primary-btn">
+        Update Password <i class="fa-solid fa-rotate"></i>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- PORTFOLIO VIEW (Top Header, No Left Sidebar, No Photo, No Class Schedule) -->
+<div id="portfolioView" hidden>
+  <header class="top-header">
+    <div class="brand-title">JRApp — Ambuan, John Rowelle</div>
+    <nav class="top-nav" aria-label="Primary Navigation">
+      <a href="#about">About Me</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <button type="button" class="nav-action-btn" id="themeBtn" onclick="toggleTheme()">
+        <i class="fa-solid fa-circle-half-stroke"></i> <span>Theme</span>
+      </button>
+      <button type="button" class="nav-action-btn" onclick="logoutUser()">
+        <i class="fa-solid fa-right-from-bracket"></i> Log out
+      </button>
+    </nav>
+  </header>
+
+  <main class="portfolio-container">
+    <div class="banner">
+      <h1>Ambuan, John Rowelle</h1>
+      <p>2nd Year BSCS-DS at UPH Molino — Building user-friendly, logical web experiences.</p>
+    </div>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="info-list">
+        <p class="info-item"><strong>Name:</strong> Ambuan, John Rowelle</p>
+        <p class="info-item"><strong>Program:</strong> 2nd Year BSCS-DS at UPH Molino</p>
+        <p class="info-item"><strong>Mindset:</strong> I like to do things that makes myself a better version of myself.</p>
+        <p class="info-item"><strong>Interests:</strong> Hitting Gym to lose fat and build muscle, sometimes I read book that interests me, like Sometimes psychology, sometimes Fictions.</p>
+        <p class="info-item"><strong>Course Focus:</strong> In this course, I learn how to organize datas that other people can read, so they can have easier to time to read those data (User Friendly webs), and also + Logics.</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul class="bullet-skills">
+        <li>I'm beginner at HTML and CCS and Scripts</li>
+        <li>I analyze problems deeper when there is problem so I can understand more how to solve them</li>
+      </ul>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <article class="exp-card">
+        <h3>STI Expo (2023–2024)</h3>
+        <p>We are explaining our own product from our research to the outsider of our school's building.</p>
+      </article>
+      <article class="exp-card">
+        <h3>Campus Voice</h3>
+        <p>Our project wherein we made a website that people can put their reviews for school's services ("Only College of Computer Studies Department").</p>
+      </article>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="info-list">
+        <p class="info-item"><strong>Number:</strong> <a href="tel:09218624427">09218624427</a></p>
+        <p class="info-item"><strong>Github:</strong> <a href="https://github.com/JRAA3" target="_blank" rel="noopener noreferrer">JRAA3</a></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const DEFAULT_USER = "JRAA";
+const DEFAULT_PASS = "123123";
+
+let currentUser = DEFAULT_USER;
+let currentPassword = DEFAULT_PASS;
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = "✓ " + message;
+  toast.hidden = false;
+  setTimeout(() => {
+    toast.hidden = true;
+  }, 2800);
+}
+
+function clearAuthErrors() {
+  [
+    "loginUserError", "loginPassError",
+    "regUserError", "regEmailError", "regPassError",
+    "resetUserError", "newPassError"
+  ].forEach(id => {
+    document.getElementById(id).textContent = "";
+  });
+}
+
+function switchAuthTab(mode) {
+  clearAuthErrors();
+  const loginForm = document.getElementById("loginForm");
+  const registerForm = document.getElementById("registerForm");
+  const forgotForm = document.getElementById("forgotForm");
+  const tabLogin = document.getElementById("tabLogin");
+  const tabRegister = document.getElementById("tabRegister");
+
+  loginForm.hidden = mode !== "login";
+  registerForm.hidden = mode !== "register";
+  forgotForm.hidden = mode !== "forgot";
+
+  tabLogin.classList.toggle("active", mode === "login");
+  tabRegister.classList.toggle("active", mode === "register");
+}
+
+function togglePasswordVisibility(inputId, isVisible) {
+  const input = document.getElementById(inputId);
+  input.type = isVisible ? "text" : "password";
+}
+
+function openPortfolio(welcomeText) {
+  document.getElementById("authView").hidden = true;
+  document.getElementById("portfolioView").hidden = false;
+  window.scrollTo(0, 0);
+  showToast(welcomeText);
+}
+
+function logoutUser() {
+  document.getElementById("portfolioView").hidden = true;
+  document.getElementById("authView").hidden = false;
+  document.getElementById("loginForm").reset();
+  clearAuthErrors();
+  switchAuthTab("login");
+}
+
+function handleLogin(event) {
+  event.preventDefault();
+  clearAuthErrors();
+
+  const userVal = document.getElementById("loginUsername").value.trim();
+  const passVal = document.getElementById("loginPassword").value;
+  let valid = true;
+
+  if (userVal === "") {
+    document.getElementById("loginUserError").textContent = "Username is required.";
+    valid = false;
+  }
+
+  if (passVal === "") {
+    document.getElementById("loginPassError").textContent = "Password is required.";
+    valid = false;
+  } else if (passVal.length < 6) {
+    document.getElementById("loginPassError").textContent = "Password must be at least 6 characters.";
+    valid = false;
+  }
+
+  if (!valid) return false;
+
+  if (userVal === currentUser && passVal === currentPassword) {
+    openPortfolio("Logged in to JRApp.");
+  } else {
+    document.getElementById("loginPassError").textContent = "Invalid username or password.";
+  }
+
+  return false;
+}
+
+function isStrongPassword(pass) {
+  const hasUpper = /[A-Z]/.test(pass);
+  const hasLower = /[a-z]/.test(pass);
+  const hasNumber = /[0-9]/.test(pass);
+  const hasSpecial = /[^A-Za-z0-9]/.test(pass);
+  return pass.length >= 6 && hasUpper && hasLower && hasNumber && hasSpecial;
+}
+
+function handleRegister(event) {
+  event.preventDefault();
+  clearAuthErrors();
+
+  const userVal = document.getElementById("regUsername").value.trim();
+  const emailVal = document.getElementById("regEmail").value.trim();
+  const passVal = document.getElementById("regPassword").value;
+  let valid = true;
+
+  if (userVal === "") {
+    document.getElementById("regUserError").textContent = "Username is required.";
+    valid = false;
+  }
+
+  if (emailVal === "") {
+    document.getElementById("regEmailError").textContent = "Email is required.";
+    valid = false;
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+    document.getElementById("regEmailError").textContent = "Enter a valid email.";
+    valid = false;
+  }
+
+  if (passVal === "") {
+    document.getElementById("regPassError").textContent = "Password is required.";
+    valid = false;
+  } else if (passVal.length < 6) {
+    document.getElementById("regPassError").textContent = "Password must be at least 6 characters.";
+    valid = false;
+  } else if (!isStrongPassword(passVal)) {
+    document.getElementById("regPassError").textContent =
+      "Use at least 6 characters with capital letter, small letter, number, and special character.";
+    valid = false;
+  }
+
+  if (!valid) return false;
+
+  currentUser = userVal;
+  currentPassword = passVal;
+  openPortfolio("Registered and logged in as " + currentUser + ".");
+  return false;
+}
+
+function handleResetPassword(event) {
+  event.preventDefault();
+  clearAuthErrors();
+
+  const userVal = document.getElementById("resetUsername").value.trim();
+  const newPassVal = document.getElementById("newPassword").value;
+  let valid = true;
+
+  if (userVal === "") {
+    document.getElementById("resetUserError").textContent = "Username is required.";
+    valid = false;
+  } else if (userVal !== currentUser) {
+    document.getElementById("resetUserError").textContent = "Username not found.";
+    valid = false;
+  }
+
+  if (newPassVal === "") {
+    document.getElementById("newPassError").textContent = "New password is required.";
+    valid = false;
+  } else if (newPassVal.length < 6) {
+    document.getElementById("newPassError").textContent = "Password must be at least 6 characters.";
+    valid = false;
+  }
+
+  if (!valid) return false;
+
+  currentPassword = newPassVal;
+  document.getElementById("forgotForm").reset();
+  switchAuthTab("login");
+  showToast("Password updated. You can now log in.");
+  return false;
+}
+
+function toggleTheme() {
+  const root = document.documentElement;
+  const isLight = root.dataset.theme === "light";
+  root.dataset.theme = isLight ? "dark" : "light";
+}
+</script>
+</body>
+</html>
